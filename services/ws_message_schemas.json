@@ -1,0 +1,35 @@
+{
+    "lyrics.update": {
+        "timestamp": "ISO8601",
+        "data": {
+            "lyrics_id": "string",
+            "lines": [
+                "string"
+            ]
+        }
+    },
+    "lyrics.sync": {
+        "timestamp": "ISO8601",
+        "data": {
+            "lyrics_id": "string",
+            "current_line": "int",
+            "progress": "float"
+        }
+    },
+    "game.state": {
+        "timestamp": "ISO8601",
+        "data": {
+            "phase": "pre|in|post",
+            "state": "object"
+        }
+    },
+    "rng.result": {
+        "timestamp": "ISO8601",
+        "data": {
+            "dice": [
+                "int"
+            ],
+            "seed": "string"
+        }
+    }
+}

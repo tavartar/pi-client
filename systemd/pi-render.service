@@ -1,0 +1,16 @@
+# File: systemd/pi-render.service
+[Unit]
+Description=Pi Overlay Renderer (Chromium + Kiosk Engine)
+After=network-online.target
+
+[Service]
+User=pi
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+WorkingDirectory=/home/pi/mtv/pi-client
+ExecStart=/usr/bin/chromium-browser --noerrdialogs --kiosk file:///home/pi/mtv/pi-client/yt-kiosk/index.html --autoplay-policy=no-user-gesture-required
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

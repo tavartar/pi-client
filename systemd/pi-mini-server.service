@@ -1,0 +1,14 @@
+# File: systemd/pi-mini-server.service
+[Unit]
+Description=Local Mini Server (Node.js Edge Services)
+After=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/mtv/pi-client/services
+ExecStart=/usr/bin/node mini_server.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
